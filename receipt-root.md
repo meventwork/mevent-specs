@@ -1,0 +1,3 @@
+# Receipt root verification boundary
+An EVM receipt trie maps RLP(transaction index) to the canonical serialized receipt, as specified by EIP-2718. The verifier reconstructs this trie from an ordered byte sequence and compares its root with the supplied root. Matching roots establish consistency with that commitment, subject to collision resistance and correct encoding. The supplied root must be independently authenticated and bound to a canonical finalized header before production use. This module does not perform header authentication, finality, chain-specific receipt serialization, or log extraction. Indexer RPC results are unverified. Never equate API reconciliation with cryptographic proof.
+Reference: https://eips.ethereum.org/EIPS/eip-2718
